@@ -37,8 +37,9 @@ input,select,textarea,button.b{font:inherit;color:var(--ink)}
 input,select,textarea{border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card);color:var(--ink);width:100%}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--lav);outline-offset:1px}
 .bar input{width:auto}
-button.b{border:0;background:var(--lav);padding:9px 16px;border-radius:14px;font-weight:700;cursor:pointer}
+button.b{border:0;background:var(--lav);padding:9px 16px;border-radius:14px;font-weight:700;cursor:pointer;transition:filter .15s,transform .1s}
 button.b:hover{filter:brightness(.97)}
+button.b:active{transform:scale(.99)}
 button.ic{border:0;background:var(--bg);border-radius:12px;width:38px;height:38px;cursor:pointer;font-size:1.1rem}
 .tl{display:flex;flex-direction:column;gap:8px}
 .ev{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:var(--sky)}
@@ -112,7 +113,7 @@ dialog::backdrop{background:#3a355255}
 .tag,button.ic{color:var(--ink)}
 .card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 #lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(135deg,var(--lav),var(--sky),var(--mint))}
-#lock form{background:var(--card);padding:28px;border-radius:var(--r);display:grid;gap:12px;width:min(350px,90vw);text-align:center;box-shadow:0 12px 36px #7d6fb026}
+#lock form{background:var(--card);padding:32px 28px;border-radius:var(--r);display:grid;gap:12px;width:min(360px,90vw);text-align:center;box-shadow:0 12px 36px #7d6fb026}
 .chk{display:flex;align-items:center;gap:8px;font-size:.92rem;color:var(--ink);margin:8px 0;cursor:pointer}
 .chk input{width:auto}
 .rec-box{border:2px solid var(--line);border-radius:16px;padding:20px;background:var(--bg);margin:12px 0;line-height:1.6}
@@ -120,12 +121,26 @@ dialog::backdrop{background:#3a355255}
 .note-entry{background:var(--bg);border-radius:14px;padding:12px;margin-bottom:8px}
 .note-entry small{color:var(--soft);font-weight:700;display:block;margin-bottom:4px}
 
+/* Organização limpa da Aba de Ajustes */
+.cfg-wrap{display:flex;flex-direction:column;gap:20px}
+.cfg-hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:linear-gradient(135deg,#ffffff,var(--bg));border:2px solid var(--line)}
+.cfg-hero-info{display:flex;align-items:center;gap:14px;flex:1;min-width:240px}
+.cfg-hero-info img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--lav)}
+.cfg-hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:820px){.cfg-grid{grid-template-columns:1fr}}
+.cfg-col{display:flex;flex-direction:column;gap:18px}
+.cfg-title{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.cfg-sub{margin:0 0 14px;color:var(--soft);font-size:.9rem}
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:700;background:var(--peach);color:var(--ink)}
+.status-pill.on{background:var(--mint)}
+
 /* Experiência Mobile PWA (Barra Inferior Fixa) */
 @media(max-width:680px){
   header{padding:18px 16px 56px}
   header h1{font-size:1.55rem}
   header p{display:none}
-  .logo{width:44px;height:44px}
+  .logo{width:46px;height:46px}
   .userbar{width:100%;justify-content:space-between}
   main{padding-bottom:96px}
   nav{position:fixed;bottom:0;left:0;right:0;z-index:40;border-radius:0;background:var(--card);box-shadow:0 -4px 20px #3a35521f;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
@@ -141,6 +156,7 @@ dialog::backdrop{background:#3a355255}
 [data-theme=dark] nav button.on,[data-theme=dark] .seg button.on{background:var(--card)}
 @media(max-width:680px){[data-theme=dark] nav button.on{background:var(--bg)}}
 [data-theme=dark] header p,[data-theme=dark] .ev small,[data-theme=dark] .kpi span{color:#d6d0ec}
+[data-theme=dark] .cfg-hero{background:var(--card)}
 @media print{
   body.printing-receipt *{visibility:hidden}
   body.printing-receipt #dlgRec,body.printing-receipt #dlgRec *{visibility:visible}
@@ -150,19 +166,32 @@ dialog::backdrop{background:#3a355255}
   body:not(.printing-receipt) main{margin:0}
   body:not(.printing-receipt) .card{box-shadow:none}
 }
-.brand{display:flex;align-items:center;gap:14px}
-.logo{width:58px;height:58px;border-radius:16px;box-shadow:0 6px 18px #7d6fb033;flex:none}
+.brand{display:flex;align-items:center;gap:12px}
+/* Bússola fluida integrada diretamente ao layout, sem quadrado */
+.logo{width:56px;height:56px;flex:none;filter:drop-shadow(0 4px 10px #5a4c8a28);transition:transform .4s ease}
+.brand:hover .logo{transform:rotate(14deg)}
+#lock .logo{width:76px;height:76px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ico" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="110" fill="#d9ccf3"/>
-<path d="M0 330C90 280 170 380 256 330S420 280 512 330V512H0Z" fill="#c7e1f6"/>
-<path d="M0 400C100 355 170 440 256 400S420 355 512 400V512H0Z" fill="#c6ece0"/>
-<circle cx="256" cy="226" r="136" fill="#fff" fill-opacity=".92" stroke="#b9a6e6" stroke-width="14"/>
-<g fill="#b9a6e6"><rect x="249" y="108" width="14" height="30" rx="7"/><rect x="249" y="314" width="14" height="30" rx="7"/><rect x="138" y="219" width="30" height="14" rx="7"/><rect x="344" y="219" width="30" height="14" rx="7"/></g>
-<g transform="rotate(38 256 226)"><polygon points="256,126 282,226 230,226" fill="#f2a7c3"/><polygon points="230,226 282,226 256,326" fill="#8fc0e6"/></g>
-<circle cx="256" cy="226" r="13" fill="#fff" stroke="#b9a6e6" stroke-width="8"/></symbol></svg>
+<!-- Símbolo da bússola orgânica sem caixa quadrada -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ico" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="54" fill="#ffffff" fill-opacity="0.38"/>
+  <circle cx="60" cy="60" r="46" fill="#ffffff" fill-opacity="0.92" stroke="#9e8cd6" stroke-width="4.5"/>
+  <circle cx="60" cy="60" r="38" fill="none" stroke="#d9ccf3" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <g fill="#9e8cd6">
+    <rect x="58" y="18" width="4" height="9" rx="2"/>
+    <rect x="58" y="93" width="4" height="9" rx="2"/>
+    <rect x="18" y="58" width="9" height="4" rx="2"/>
+    <rect x="93" y="58" width="9" height="4" rx="2"/>
+  </g>
+  <g transform="rotate(36 60 60)">
+    <polygon points="60,25 69,60 51,60" fill="#ef8eb5"/>
+    <polygon points="51,60 69,60 60,95" fill="#77b5e5"/>
+  </g>
+  <circle cx="60" cy="60" r="5.5" fill="#ffffff" stroke="#8572c2" stroke-width="3"/>
+</symbol></svg>
+
 <header>
   <div class="in">
     <div class="brand"><svg class="logo" role="img" aria-label="Compasso"><use href="#ico"/></svg><div><h1>Compasso</h1><p>Seu dia e suas finanças no mesmo fluxo.</p></div></div>
@@ -299,55 +328,102 @@ dialog::backdrop{background:#3a355255}
   </div>
 </section>
 
-<!-- AJUSTES -->
+<!-- AJUSTES (ORGANIZADO E INTEGRADO) -->
 <section id="cfg">
-  <div class="grid" style="grid-template-columns:1fr 1fr">
-    <div class="card">
-      <h2>Google Calendar & Drive</h2>
-      <p class="note" id="gstatus">Não conectado.</p>
-      <label for="cid" class="note">ID do cliente OAuth</label>
-      <input id="cid" placeholder="xxxx.apps.googleusercontent.com">
-      <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <button class="b" id="saveCid">Salvar ID</button>
-        <button class="b" id="conn" style="background:var(--mint)">Conectar Google</button>
-        <button class="b" id="syncDriveBtn" style="background:var(--sky)" hidden>Sincronizar Drive agora</button>
-      </p>
-      <p class="note" id="driveStatus">Backup automático na nuvem: aguardando conexão com Google.</p>
+  <div class="cfg-wrap">
+
+    <!-- 1. CONTA GOOGLE & SINCRONIZAÇÃO NA NUVEM -->
+    <div class="card cfg-hero">
+      <div class="cfg-hero-info">
+        <img id="cfgPic" hidden alt="Foto do perfil">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <h2>Conta Google & Nuvem</h2>
+            <span id="gBadge" class="status-pill">Desconectado</span>
+          </div>
+          <p class="note" id="gstatus" style="margin:0">Conecte sua conta para sincronizar o Google Calendar e manter backup automático no Google Drive.</p>
+          <p class="note" id="driveStatus" style="margin:4px 0 0;font-size:.85rem">Backup automático: aguardando conexão.</p>
+        </div>
+      </div>
+      <div class="cfg-hero-actions">
+        <button class="b" id="conn" style="background:var(--mint)">Conectar com Google</button>
+        <button class="b" id="syncDriveBtn" style="background:var(--sky)" hidden>Sincronizar agora</button>
+      </div>
     </div>
-    <div class="card">
-      <h2>Seus dados locais</h2>
-      <p class="note">Além da nuvem (quando conectado), tudo fica salvo neste navegador.</p>
-      <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="b" id="exp">Baixar backup JSON</button>
-      <button class="b" id="impBtn" style="background:var(--peach)">Importar backup</button></p>
-      <input type="file" id="imp" accept=".json" hidden>
-    </div>
-    <div class="card"><form onsubmit="return false"><h2>Dados para Recibos</h2>
-      <p class="note">Usados ao gerar recibos em PDF/impressão para pacientes.</p>
-      <div class="row"><div><label for="pr1">Seu nome completo</label><input id="pr1" data-s="prof.name" placeholder="Ex.: Dra. Ana Silva"></div>
-      <div><label for="pr2">Registro profissional</label><input id="pr2" data-s="prof.reg" placeholder="CRP 04/00000"></div></div>
-      <div class="row"><div><label for="pr3">CPF ou CNPJ</label><input id="pr3" data-s="prof.doc" placeholder="000.000.000-00"></div>
-      <div><label for="pr4">Cidade (para data do recibo)</label><input id="pr4" data-s="prof.city" placeholder="Juiz de Fora - MG"></div></div>
-    </form></div>
-    <div class="card"><h2>Avisos no navegador</h2>
-      <label for="remind" class="note">Avisar antes de sair para cada compromisso</label>
-      <select id="remind"><option value="0">Desligado</option><option value="15">15 minutos antes</option><option value="30">30 minutos antes</option><option value="60">1 hora antes</option></select>
-      <p class="note">Os avisos funcionam enquanto esta página estiver aberta.</p></div>
-    <div class="card"><form onsubmit="return false"><h2>Nomes e termos</h2><p class="note">Troque como cada termo aparece. Em branco, volta ao padrão.</p>
-      <div class="row"><div><label for="l1">Paciente</label><input id="l1" data-s="lbl.pac" placeholder="Paciente"></div><div><label for="l2">Trabalho fixo</label><input id="l2" data-s="lbl.clt" placeholder="CLT"></div></div>
-      <div class="row"><div><label for="l3">Sessão</label><input id="l3" data-s="lbl.ses" placeholder="Sessão"></div><div><label for="l4">Compromisso</label><input id="l4" data-s="lbl.ev" placeholder="Compromisso"></div></div>
-      <label for="l5">Demais itens do dia (página inicial)</label><input id="l5" data-s="lbl.oth" placeholder="outros momentos"></form></div>
-    <div class="card"><form onsubmit="return false"><h2>Aparência e segurança</h2><label for="th">Tema</label>
-      <select id="th" data-s="theme"><option value="auto">Automático</option><option value="light">Claro</option><option value="dark">Escuro</option></select>
-      <label for="npw" style="margin-top:10px">Senha de acesso local</label><input type="password" id="npw" autocomplete="new-password" placeholder="Nova senha">
-      <p style="display:flex;gap:8px;margin-top:10px"><button type="button" class="b" id="setPw">Definir senha</button><button type="button" class="b" id="rmPw" style="background:var(--peach)">Remover</button></p>
-      <p class="note">A senha bloqueia a tela inicial.</p></form></div>
-    <div class="card"><form onsubmit="return false"><h2>Rotina de trabalho</h2>
-      <div class="row"><div><label for="w1">Início do expediente</label><input type="time" id="w1" data-s="work.s"></div><div><label for="w2">Fim do expediente</label><input type="time" id="w2" data-s="work.e"></div></div>
-      <label for="w3">Duração mínima de uma vaga (min)</label><input type="number" id="w3" data-s="work.min" min="15" step="5">
-      <label style="margin-top:10px">Dias de trabalho</label><div class="days" id="wDays"></div></form></div>
-    <div class="card"><form onsubmit="return false"><h2>Finanças e mensagens</h2><label for="c1">Categorias de saída (separadas por vírgula)</label><input id="c1" data-s="cats">
-      <div class="row" style="margin-top:10px"><div><label for="c2">Meta mensal (R$)</label><input type="number" id="c2" data-s="goal" min="0"></div><div><label for="c3">Reserva p/ impostos (%)</label><input type="number" id="c3" data-s="tax" min="0" max="60" step="0.5"></div></div>
-      <label for="c4">Mensagem de lembrete (WhatsApp)</label><input id="c4" data-s="msg"><p class="note">Use {nome}, {data} e {hora}.</p></form>
+
+    <!-- 2. GRADE DE CONFIGURAÇÕES EM 2 COLUNAS -->
+    <div class="cfg-grid">
+
+      <!-- COLUNA ESQUERDA: CLÍNICA & FINANÇAS -->
+      <div class="cfg-col">
+        <div class="card"><form onsubmit="return false">
+          <div class="cfg-title"><h2>🧾 Perfil Profissional e Recibos</h2></div>
+          <p class="cfg-sub">Dados preenchidos automaticamente ao emitir recibos em PDF.</p>
+          <div class="row"><div><label for="pr1">Seu nome completo</label><input id="pr1" data-s="prof.name" placeholder="Ex.: Dra. Ana Silva"></div>
+          <div><label for="pr2">Registro profissional</label><input id="pr2" data-s="prof.reg" placeholder="CRP 04/00000"></div></div>
+          <div class="row"><div><label for="pr3">CPF ou CNPJ</label><input id="pr3" data-s="prof.doc" placeholder="000.000.000-00"></div>
+          <div><label for="pr4">Cidade (para data do recibo)</label><input id="pr4" data-s="prof.city" placeholder="Juiz de Fora - MG"></div></div>
+        </form></div>
+
+        <div class="card"><form onsubmit="return false">
+          <div class="cfg-title"><h2>🕒 Horários de Atendimento</h2></div>
+          <p class="cfg-sub">Define o cálculo automático de vagas livres na aba Pacientes.</p>
+          <div class="row"><div><label for="w1">Início do expediente</label><input type="time" id="w1" data-s="work.s"></div><div><label for="w2">Fim do expediente</label><input type="time" id="w2" data-s="work.e"></div></div>
+          <label for="w3">Duração padrão da sessão (min)</label><input type="number" id="w3" data-s="work.min" min="15" step="5">
+          <label style="margin-top:10px">Dias da semana com atendimento</label><div class="days" id="wDays"></div>
+        </form></div>
+
+        <div class="card"><form onsubmit="return false">
+          <div class="cfg-title"><h2>💰 Metas, Impostos e Mensagens</h2></div>
+          <p class="cfg-sub">Parâmetros financeiros e modelo de lembrete no WhatsApp.</p>
+          <div class="row"><div><label for="c2">Meta mensal (R$)</label><input type="number" id="c2" data-s="goal" min="0"></div><div><label for="c3">Reserva p/ impostos (%)</label><input type="number" id="c3" data-s="tax" min="0" max="60" step="0.5"></div></div>
+          <label for="c1">Categorias de saída (separadas por vírgula)</label><input id="c1" data-s="cats">
+          <label for="c4" style="margin-top:10px">Mensagem de lembrete (WhatsApp)</label><input id="c4" data-s="msg"><p class="note" style="margin:4px 0 0;font-size:.84rem">Variáveis: {nome}, {data} e {hora}.</p>
+        </form></div>
+      </div>
+
+      <!-- COLUNA DIREITA: PERSONALIZAÇÃO, SEGURANÇA & BACKUP -->
+      <div class="cfg-col">
+        <div class="card"><form onsubmit="return false">
+          <div class="cfg-title"><h2>🎨 Aparência e Notificações</h2></div>
+          <p class="cfg-sub">Ajuste o visual e os alertas antes dos seus compromissos.</p>
+          <div class="row">
+            <div><label for="th">Tema visual</label>
+              <select id="th" data-s="theme"><option value="auto">Automático (sistema)</option><option value="light">Claro</option><option value="dark">Escuro</option></select>
+            </div>
+            <div><label for="remind">Aviso antes de sair</label>
+              <select id="remind"><option value="0">Desligado</option><option value="15">15 min antes</option><option value="30">30 min antes</option><option value="60">1 hora antes</option></select>
+            </div>
+          </div>
+        </form></div>
+
+        <div class="card"><form onsubmit="return false">
+          <div class="cfg-title"><h2>🏷️ Termos e Nomenclaturas</h2></div>
+          <p class="cfg-sub">Adapte as palavras do sistema à sua área de atuação.</p>
+          <div class="row"><div><label for="l1">Paciente / Cliente</label><input id="l1" data-s="lbl.pac" placeholder="Paciente"></div><div><label for="l2">Trabalho fixo</label><input id="l2" data-s="lbl.clt" placeholder="CLT"></div></div>
+          <div class="row"><div><label for="l3">Sessão / Consulta</label><input id="l3" data-s="lbl.ses" placeholder="Sessão"></div><div><label for="l4">Compromisso</label><input id="l4" data-s="lbl.ev" placeholder="Compromisso"></div></div>
+          <label for="l5">Demais itens do dia (página inicial)</label><input id="l5" data-s="lbl.oth" placeholder="outros momentos">
+        </form></div>
+
+        <div class="card"><form onsubmit="return false">
+          <div class="cfg-title"><h2>🔒 Segurança e Cópia Local</h2></div>
+          <p class="cfg-sub">Proteja o acesso ao prontuário ou baixe uma cópia de segurança.</p>
+          <label for="npw">Senha de bloqueio da tela</label>
+          <div style="display:flex;gap:8px;margin-bottom:14px">
+            <input type="password" id="npw" autocomplete="new-password" placeholder="Nova senha">
+            <button type="button" class="b" id="setPw" style="white-space:nowrap">Salvar senha</button>
+            <button type="button" class="b" id="rmPw" style="background:var(--peach)">Remover</button>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+          <p class="note" style="margin:0 0 8px;font-size:.86rem">Exportação ou restauração manual em arquivo:</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="b" id="exp">Baixar backup (.json)</button>
+            <button type="button" class="b" id="impBtn" style="background:var(--peach)">Restaurar arquivo</button>
+          </div>
+          <input type="file" id="imp" accept=".json" hidden>
+        </form></div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -434,12 +510,11 @@ dialog::backdrop{background:#3a355255}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY='mare-v1';
-const DEFAULT_CLIENT_ID='664757578741-vrqsegi1f8mth8t9aone9ji4fgmg9l7b.apps.googleusercontent.com';
+const OAUTH_CLIENT_ID='664757578741-vrqsegi1f8mth8t9aone9ji4fgmg9l7b.apps.googleusercontent.com';
 const SCOPES='https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email';
 
-let S={items:[],fin:[],pats:[],notes:{},skip:[],st:{},resch:[],remind:0,lbl:{},prof:{name:'',reg:'',doc:'',city:''},theme:'auto',tax:0,goal:0,work:{s:'08:00',e:'18:00',min:50,days:[1,2,3,4,5]},cats:'Aluguel da sala, Supervisão, Conselho (CRP), Materiais, Impostos, Outros',msg:'Olá, {nome}! Passando para confirmar nossa sessão em {data}, às {hora}. Até lá!',clientId:DEFAULT_CLIENT_ID,gtravel:{},updatedAt:0};
+let S={items:[],fin:[],pats:[],notes:{},skip:[],st:{},resch:[],remind:0,lbl:{},prof:{name:'',reg:'',doc:'',city:''},theme:'auto',tax:0,goal:0,work:{s:'08:00',e:'18:00',min:50,days:[1,2,3,4,5]},cats:'Aluguel da sala, Supervisão, Conselho (CRP), Materiais, Impostos, Outros',msg:'Olá, {nome}! Passando para confirmar nossa sessão em {data}, às {hora}. Até lá!',gtravel:{},updatedAt:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-if(!S.clientId)S.clientId=DEFAULT_CLIENT_ID;
 if(!S.prof)S.prof={name:'',reg:'',doc:'',city:''};
 if(!S.notes)S.notes={};
 
@@ -524,7 +599,6 @@ async function gcalDeleteEvent(gEventId){
   }catch(e){}
 }
 
-// Cancela ou move uma ocorrência específica de uma série recorrente no Google Calendar
 async function gcalModifyInstance(recurringEventId, targetDate, newSlot){
   if(!token||!recurringEventId)return null;
   try{
@@ -539,14 +613,12 @@ async function gcalModifyInstance(recurringEventId, targetDate, newSlot){
     if(!inst)return null;
 
     if(!newSlot){
-      // Apenas cancela a ocorrência daquele dia no Google Calendar
       await fetch(`https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(inst.id)}`,{
         method:'DELETE',
         headers:{Authorization:'Bearer '+token}
       });
       return 'deleted';
     }else{
-      // Move a ocorrência para a nova data e horário
       const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Sao_Paulo';
       const patchRes=await fetch(`https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(inst.id)}`,{
         method:'PATCH',
@@ -741,9 +813,6 @@ $('#fNote').onsubmit=e=>{
 $('#btnCloseNotes').onclick=()=>$('#dlgNotes').close();
 
 /* ---------- GOOGLE OAUTH, PERFIL, CALENDAR & DRIVE ---------- */
-$('#cid').value=S.clientId;
-$('#saveCid').onclick=()=>{S.clientId=$('#cid').value.trim()||DEFAULT_CLIENT_ID;save();toast('ID salvo.')};
-
 async function fetchUserProfile(){
   if(!token)return;
   try{
@@ -751,8 +820,14 @@ async function fetchUserProfile(){
     if(r.ok){
       userProfile=await r.json();
       $('#uName').textContent=userProfile.given_name||userProfile.name||userProfile.email;
-      if(userProfile.picture){$('#uPic').src=userProfile.picture;$('#uPic').hidden=false}
+      if(userProfile.picture){
+        $('#uPic').src=userProfile.picture;$('#uPic').hidden=false;
+        $('#cfgPic').src=userProfile.picture;$('#cfgPic').hidden=false;
+      }
+      $('#gBadge').textContent='Conectado';
+      $('#gBadge').classList.add('on');
       $('#gstatus').textContent=`Conectado como ${userProfile.name} (${userProfile.email}).`;
+      $('#conn').textContent='Trocar conta Google';
     }
   }catch(e){}
 }
@@ -807,12 +882,13 @@ async function syncDrive(silent=false){
 $('#syncDriveBtn').onclick=()=>syncDrive(false);
 
 function connectGoogle(onSuccess){
-  const cid=S.clientId||DEFAULT_CLIENT_ID;
   const go=()=>{
-    tclient=google.accounts.oauth2.initTokenClient({client_id:cid,scope:SCOPES,
+    tclient=google.accounts.oauth2.initTokenClient({client_id:OAUTH_CLIENT_ID,scope:SCOPES,
       callback:async r=>{
         if(r.error)return toast('Não foi possível conectar ao Google.');
         token=r.access_token;
+        $('#gBadge').textContent='Conectado';
+        $('#gBadge').classList.add('on');
         $('#gstatus').textContent='Conectado ao Google Calendar e Drive.';
         $('#syncDriveBtn').hidden=false;
         await fetchUserProfile();
@@ -839,7 +915,13 @@ async function fetchG(from,to){
   [from,to]=from?[from,to]:rng();
   try{
     const r=await fetch(`https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=${new Date(from+'T00:00:00').toISOString()}&timeMax=${new Date(to+'T23:59:59').toISOString()}`,{headers:{Authorization:'Bearer '+token}});
-    if(r.status===401){token=null;$('#gstatus').textContent='Sessão expirada. Conecte de novo.';return}
+    if(r.status===401){
+      token=null;
+      $('#gBadge').textContent='Sessão expirada';
+      $('#gBadge').classList.remove('on');
+      $('#gstatus').textContent='Sessão expirada. Conecte novamente para sincronizar.';
+      return;
+    }
     const j=await r.json();
     for(let d=from;d<=to;d=addDays(d,1))G[d]=[];
     (j.items||[]).filter(e=>e.start&&e.start.dateTime).forEach(e=>{const d=iso(new Date(e.start.dateTime));
@@ -1075,7 +1157,6 @@ function renderHome(){
   if(un.length)R.push(`<span>${un.length} ${un.length==1?'sessão de hoje sem':'sessões de hoje sem'} pagamento registrado: ${un.map(i=>esc(i.title)).join(', ')}.</span>`);
   if(P.length)R.push(`<span>${brl(P.reduce((a,f)=>a+f.value,0))} a receber em ${P.length} ${P.length==1?'lançamento':'lançamentos'}.</span>`);
 
-  // Alerta de renovação de pacote (1 crédito restante)
   S.pats.filter(p=>p.active!==false&&p.credits===1).forEach(p=>{
     let waBtn='';
     let num=(p.phone||'').replace(/\D/g,'');
@@ -1139,7 +1220,6 @@ $('#fRe').onsubmit=async e=>{
       await gcalDeleteEvent(prevRe.gInstId);
       gInstId=await gcalCreateEvent({title:`${N('ses')} (remarcada): ${p.name}`,date:newDate,start:newS,end:newE,place:p.place});
     }else if(p.gEventId){
-      // Move a instância específica da série recorrente no Google Calendar (removendo o horário antigo!)
       gInstId=await gcalModifyInstance(p.gEventId,date,{title:`${N('ses')} (remarcada): ${p.name}`,date:newDate,start:newS,end:newE});
       if(!gInstId){
         gInstId=await gcalCreateEvent({title:`${N('ses')} (remarcada): ${p.name}`,date:newDate,start:newS,end:newE,place:p.place});
