@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compasso · agenda e finanças</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23d9ccf3'/%3E%3Cpath d='M0 330C90 280 170 380 256 330S420 280 512 330V512H0Z' fill='%23c7e1f6'/%3E%3Cpath d='M0 400C100 355 170 440 256 400S420 355 512 400V512H0Z' fill='%23c6ece0'/%3E%3Ccircle cx='256' cy='226' r='136' fill='%23fff' fill-opacity='.92' stroke='%23b9a6e6' stroke-width='14'/%3E%3Cg fill='%23b9a6e6'%3E%3Crect x='249' y='108' width='14' height='30' rx='7'/%3E%3Crect x='249' y='314' width='14' height='30' rx='7'/%3E%3Crect x='138' y='219' width='30' height='14' rx='7'/%3E%3Crect x='344' y='219' width='30' height='14' rx='7'/%3E%3C/g%3E%3Cg transform='rotate(38 256 226)'%3E%3Cpolygon points='256,126 282,226 230,226' fill='%23f2a7c3'/%3E%3Cpolygon points='230,226 282,226 256,326' fill='%238fc0e6'/%3E%3C/g%3E%3Ccircle cx='256' cy='226' r='13' fill='%23fff' stroke='%23b9a6e6' stroke-width='8'/%3E%3C/svg%3E"><meta name="theme-color" content="#d9ccf3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Símbolo da bússola orgânica sem caixa quadrada -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ico" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="54" fill="#ffffff" fill-opacity="0.38"/>
+  <circle cx="60" cy="60" r="46" fill="#ffffff" fill-opacity="0.92" stroke="#9e8cd6" stroke-width="4.5"/>
+  <circle cx="60" cy="60" r="38" fill="none" stroke="#d9ccf3" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <g fill="#9e8cd6">
+    <rect x="58" y="18" width="4" height="9" rx="2"/>
+    <rect x="58" y="93" width="4" height="9" rx="2"/>
+    <rect x="18" y="58" width="9" height="4" rx="2"/>
+    <rect x="93" y="58" width="9" height="4" rx="2"/>
+  </g>
+  <g transform="rotate(36 60 60)">
+    <polygon points="60,25 69,60 51,60" fill="#ef8eb5"/>
+    <polygon points="51,60 69,60 60,95" fill="#77b5e5"/>
+  </g>
+  <circle cx="60" cy="60" r="5.5" fill="#ffffff" stroke="#8572c2" stroke-width="3"/>
+</symbol></svg>
+
+<header>
+  <div class="in">
+    <div class="brand"><svg class="logo" role="img" aria-label="Compasso"><use href="#ico"/></svg><div><h1>Compasso</h1><p>Seu dia e suas finanças no mesmo fluxo.</p></div></div>
+    <nav aria-label="Seções">
+      <button class="on" data-tab="home"><span class="ni">🏠</span><span>Início</span></button>
+      <button data-tab="agenda"><span class="ni">📅</span><span>Agenda</span></button>
+      <button data-tab="pats"><span class="ni">👥</span><span>Pacientes</span></button>
+      <button data-tab="fin"><span class="ni">💰</span><span>Finanças</span></button>
+      <button data-tab="cfg"><span class="ni">⚙️</span><span>Ajustes</span></button>
+    </nav>
+    <div class="userbar">
+      <button type="button" id="btnSearch" title="Busca rápida (Ctrl+K)">🔍 Buscar</button>
+      <img id="uPic" hidden alt="Foto">
+      <span id="uName" class="note" style="font-weight:700;color:var(--ink)">Modo local</span>
+      <button type="button" id="btnLockNow" title="Bloquear tela">🔒 Bloquear</button>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 C240 0 480 70 720 36 S1200 4 1440 40 V70 H0Z" fill="#f8f5fc" opacity=".6"/>
+    <path d="M0 52 C300 18 520 70 800 48 S1220 24 1440 54 V70 H0Z" fill="#f8f5fc"/>
+  </svg>
+</header>
+
+<main>
+<!-- INÍCIO -->
+<section id="home" class="on">
+  <div class="card" id="hNow" style="margin-bottom:18px"></div>
+  <div class="grid">
+    <div class="card"><h2>Fluxo de hoje</h2><div id="hTl" class="tl"></div></div>
+    <div>
+      <div class="card" style="margin-bottom:18px"><h2>Lembretes</h2><div id="hRem"></div></div>
+      <div class="card"><h2>Próximos atendimentos</h2><div id="hNext"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda">
+  <div class="grid">
+    <div class="card">
+      <div class="bar">
+        <button class="ic" id="prev" aria-label="Dia anterior">‹</button>
+        <h2 id="dtitle"></h2>
+        <input type="date" id="date" aria-label="Escolher dia">
+        <button class="ic" id="next" aria-label="Próximo dia">›</button>
+      </div>
+      <div class="seg" id="seg"><button data-v="d" class="on">Dia</button><button data-v="w">Semana</button><button data-v="m">Mês</button></div>
+      <div id="tl" class="tl"></div>
+    </div>
+    <div class="card">
+      <h2>Novo item</h2>
+      <form id="fItem">
+        <div class="row"><div><label for="iType">Tipo</label>
+          <select id="iType"><option value="evento">Compromisso</option><option value="fixo">Compromisso fixo</option><option value="lazer">Lazer</option></select></div>
+        <div><label for="iTitle">Nome</label><input id="iTitle" required placeholder="Ex.: consulta"></div></div>
+        <div class="row" id="rDate"><div style="grid-column:1/3"><label for="iDate">Data</label><input type="date" id="iDate"></div></div>
+        <div class="days" id="rDays" hidden></div>
+        <div class="row"><div><label for="iStart">Início</label><input type="time" id="iStart" required></div>
+        <div><label for="iEnd">Fim</label><input type="time" id="iEnd" required></div></div>
+        <div class="row"><div><label for="iPlace">Local</label><input id="iPlace" placeholder="Opcional"></div>
+        <div><label for="iTravel">Deslocamento (min)</label><input type="number" id="iTravel" min="0" step="5" value="0"></div></div>
+        <label class="chk" id="rGcalItem"><input type="checkbox" id="iGcal" checked> Enviar também para o Google Calendar</label>
+        <button class="b" style="width:100%">Adicionar</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- PACIENTES -->
+<section id="pats">
+  <div class="grid">
+    <div><div class="card"><h2>Pacientes cadastrados</h2><div id="patList"></div></div>
+    <div class="card" style="margin-top:18px"><h2>Horários livres nos próximos 7 dias</h2><div id="slots"></div></div></div>
+    <div class="card"><h2 id="pTitle">Novo paciente</h2>
+      <form id="fPat">
+        <div class="row"><div><label for="pName">Nome</label><input id="pName" required></div>
+        <div><label for="pVal">Valor da sessão (R$)</label><input type="number" id="pVal" step="0.01" min="0" required></div></div>
+        <div class="row"><div><label for="pPhone">Telefone</label><input id="pPhone" type="tel"></div>
+        <div><label for="pCpf">CPF do paciente (para recibo)</label><input id="pCpf" placeholder="000.000.000-00"></div></div>
+        <div class="row"><div><label for="pPlace">Local ou modalidade</label><input id="pPlace" placeholder="Consultório, online…"></div>
+        <div><label for="pCredits">Créditos de pacote (sessões pagas)</label><input type="number" id="pCredits" min="0" step="1" value="0"></div></div>
+        <label>Dias de atendimento</label><div class="days" id="pDays"></div>
+        <div class="row"><div><label for="pStart">Início</label><input type="time" id="pStart" required></div>
+        <div><label for="pEnd">Fim</label><input type="time" id="pEnd" required></div></div>
+        <div class="row"><div><label for="pFreq">Frequência</label><select id="pFreq"><option value="s">Semanal</option><option value="q">Quinzenal</option></select></div>
+        <div><label for="pFrom">Primeira sessão</label><input type="date" id="pFrom" required></div></div>
+        <div class="row"><div style="grid-column:1/3"><label for="pTravel">Deslocamento até o local (min)</label><input type="number" id="pTravel" min="0" step="5" value="0"></div></div>
+        <label class="chk"><input type="checkbox" id="pGcal" checked> Criar recorrência no Google Calendar ao salvar</label>
+        <button class="b" style="width:100%">Salvar paciente</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FINANÇAS -->
+<section id="fin">
+  <div class="bar card" style="margin-bottom:18px">
+    <h2>Finanças do mês</h2>
+    <input type="month" id="mes" aria-label="Mês">
+    <button class="b" id="btnAnnual" style="background:var(--sky)">Resumo Anual (IR)</button>
+    <button class="b" id="csvL">CSV dos lançamentos</button>
+    <button class="b" id="csvP">CSV por paciente</button>
+    <button class="b" id="prt">Imprimir / PDF</button>
+  </div>
+  <div class="cards" id="kpis"></div>
+  <div class="card" style="margin-bottom:18px"><h2>Previsão e meta do mês</h2><div id="fc"></div></div>
+  <div class="card" style="margin-bottom:18px"><h2>Evolução dos últimos 6 meses</h2><div id="chart"></div></div>
+  <div class="grid">
+    <div class="card">
+      <h2>Lançamentos</h2>
+      <div id="finList" style="overflow-x:auto"></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:18px">
+        <h2>Novo lançamento</h2>
+        <form id="fFin">
+          <div class="row"><div><label for="fKind">Tipo</label>
+            <select id="fKind"><option value="pac">Entrada · paciente</option><option value="clt">Entrada · carteira assinada</option><option value="out">Saída</option></select></div>
+          <div><label for="fDate">Data</label><input type="date" id="fDate" required></div></div>
+          <div class="row"><div><label for="fName" id="lName">Paciente</label><input id="fName" list="pacs" required></div>
+          <div><label for="fVal">Valor (R$)</label><input type="number" id="fVal" step="0.01" min="0" required></div></div>
+          <div class="row" id="rPkg"><div><label for="fPkg">Qtd. de sessões (pacote)</label><input type="number" id="fPkg" min="1" step="1" value="1"></div>
+          <div style="display:flex;align-items:flex-end"><span class="note" style="font-size:.82rem">Se > 1, adiciona créditos ao paciente.</span></div></div>
+          <div class="row" id="rCat" hidden><div style="grid-column:1/3"><label for="fCat">Categoria</label><select id="fCat"></select></div></div>
+          <datalist id="pacs"></datalist>
+          <div class="row"><div style="grid-column:1/3"><label for="fPaid">Situação</label>
+            <select id="fPaid"><option value="1">Recebido / pago</option><option value="0">Pendente</option></select></div></div>
+          <button class="b" style="width:100%">Adicionar</button>
+        </form>
+      </div>
+      <div class="card"><h2>Por paciente</h2><div id="byPac"></div></div>
+      <div class="card" style="margin-top:18px"><h2>Saídas por categoria</h2><div id="byCat"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AJUSTES (ORGANIZADO E INTEGRADO) -->
+<section id="cfg">
+  <div class="cfg-wrap">
+
+    <!-- 1. CONTA GOOGLE & SINCRONIZAÇÃO NA NUVEM -->
+    <div class="card cfg-hero">
+      <div class="cfg-hero-info">
+        <img id="cfgPic" hidden alt="Foto do perfil">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <h2>Conta Google & Nuvem</h2>
+            <span id="gBadge" class="status-pill">Desconectado</span>
+          </div>
+          <p class="note" id="gstatus" style="margin:0">Conecte sua conta para sincronizar o Google Calendar e manter backup automático no Google Drive.</p>
+          <p class="note" id="driveStatus" style="margin:4px 0 0;font-size:.85rem">Backup automático: aguardando conexão.</p>
+        </div>
+      </div>
+      <div class="cfg-hero-actions">
+        <button class="b" id="conn" style="background:var(--mint)">Conectar com Google</button>
+        <button class="b" id="syncDriveBtn" style="background:var(--sky)" hidden>Sincronizar agora</button>
+      </div>
+    </div>
+
+    <!-- 2. GRADE DE CONFIGURAÇÕES EM 2 COLUNAS -->
+    <div class="cfg-grid">
+
+      <!-- COLUNA ESQUERDA: CLÍNICA & FINANÇAS -->
+      <div class="cfg-col">
+        <div class="card"><form onsubmit="return false">
+          <div class="cfg-title"><h2>🧾 Perfil Profissional e Recibos</h2></div>
+          <p class="cfg-sub">Dados preenchidos automaticamente ao emitir recibos em PDF.</p>
+          <div class="row"><div><label for="pr1">Seu nome completo</label><input id="pr1" data-s="prof.name" placeholder="Ex.: Dra. Ana Silva"></div>
+          <div><label for="pr2">Registro profissional</label><input id="pr2" data-s="prof.reg" placeholder="CRP 04/00000"></div></div>
+          <div class="row"><div><label for="pr3">CPF ou CNPJ</label><input id="pr3" data-s="prof.doc" placeholder="000.000.000-00"></div>
+          <div><label for="pr4">Cidade (para data do recibo)</label><input id="pr4" data-s="prof.city" placeholder="Juiz de Fora - MG"></div></div>
+        </form></div>
+
+        <div class="card"><form onsubmit="return false">
+          <div class="cfg-title"><h2>🕒 Horários de Atendimento</h2></div>
+          <p class="cfg-sub">Define o cálculo automático de vagas livres na aba Pacientes.</p>
+          <div class="row"><div><label for="w1">Início do expediente</label><input type="time" id="w1" data-s="work.s"></div><div><label for="w2">Fim do expediente</label><input type="time" id="w2" data-s="work.e"></div></div>
+          <label for="w3">Duração padrão da sessão (min)</label><input type="number" id="w3" data-s="work.min" min="15" step="5">
+          <label style="margin-top:10px">Dias da semana com atendimento</label><div class="days" id="wDays"></div>
+        </form></div>
+
+        <div class="card"><form onsubmit="return false">
+          <div class="cfg-title"><h2>💰 Metas, Impostos e Mensagens</h2></div>
+          <p class="cfg-sub">Parâmetros financeiros e modelo de lembrete no WhatsApp.</p>
+          <div class="row"><div><label for="c2">Meta mensal (R$)</label><input type="number" id="c2" data-s="goal" min="0"></div><div><label for="c3">Reserva p/ impostos (%)</label><input type="number" id="c3" data-s="tax" min="0" max="60" step="0.5"></div></div>
+          <label for="c1">Categorias de saída (separadas por vírgula)</label><input id="c1" data-s="cats">
+          <label for="c4" style="margin-top:10px">Mensagem de lembrete (WhatsApp)</label><input id="c4" data-s="msg"><p class="note" style="margin:4px 0 0;font-size:.84rem">Variáveis: {nome}, {data} e {hora}.</p>
+        </form></div>
+      </div>
+
+      <!-- COLUNA DIREITA: PERSONALIZAÇÃO, SEGURANÇA & BACKUP -->
+      <div class="cfg-col">
+        <div class="card"><form onsubmit="return false">
+          <div class="cfg-title"><h2>🎨 Aparência e Notificações</h2></div>
+          <p class="cfg-sub">Ajuste o visual e os alertas antes dos seus compromissos.</p>
+          <div class="row">
+            <div><label for="th">Tema visual</label>
+              <select id="th" data-s="theme"><option value="auto">Automático (sistema)</option><option value="light">Claro</option><option value="dark">Escuro</option></select>
+            </div>
+            <div><label for="remind">Aviso antes de sair</label>
+              <select id="remind"><option value="0">Desligado</option><option value="15">15 min antes</option><option value="30">30 min antes</option><option value="60">1 hora antes</option></select>
+            </div>
+          </div>
+        </form></div>
+
+        <div class="card"><form onsubmit="return false">
+          <div class="cfg-title"><h2>🏷️ Termos e Nomenclaturas</h2></div>
+          <p class="cfg-sub">Adapte as palavras do sistema à sua área de atuação.</p>
+          <div class="row"><div><label for="l1">Paciente / Cliente</label><input id="l1" data-s="lbl.pac" placeholder="Paciente"></div><div><label for="l2">Trabalho fixo</label><input id="l2" data-s="lbl.clt" placeholder="CLT"></div></div>
+          <div class="row"><div><label for="l3">Sessão / Consulta</label><input id="l3" data-s="lbl.ses" placeholder="Sessão"></div><div><label for="l4">Compromisso</label><input id="l4" data-s="lbl.ev" placeholder="Compromisso"></div></div>
+          <label for="l5">Demais itens do dia (página inicial)</label><input id="l5" data-s="lbl.oth" placeholder="outros momentos">
+        </form></div>
+
+        <div class="card"><form onsubmit="return false">
+          <div class="cfg-title"><h2>🔒 Segurança e Cópia Local</h2></div>
+          <p class="cfg-sub">Proteja o acesso ao prontuário ou baixe uma cópia de segurança.</p>
+          <label for="npw">Senha de bloqueio da tela</label>
+          <div style="display:flex;gap:8px;margin-bottom:14px">
+            <input type="password" id="npw" autocomplete="new-password" placeholder="Nova senha">
+            <button type="button" class="b" id="setPw" style="white-space:nowrap">Salvar senha</button>
+            <button type="button" class="b" id="rmPw" style="background:var(--peach)">Remover</button>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+          <p class="note" style="margin:0 0 8px;font-size:.86rem">Exportação ou restauração manual em arquivo:</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="b" id="exp">Baixar backup (.json)</button>
+            <button type="button" class="b" id="impBtn" style="background:var(--peach)">Restaurar arquivo</button>
+          </div>
+          <input type="file" id="imp" accept=".json" hidden>
+        </form></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- TELA DE LOGIN / BLOQUEIO -->
+<div id="lock">
+  <form id="fLock">
+    <svg class="logo" style="margin:auto" aria-hidden="true"><use href="#ico"/></svg>
+    <h1>Compasso</h1>
+    <p class="note">Entre para sincronizar agenda, recibos e backup na nuvem.</p>
+
+    <button type="button" class="b" id="btnGoogleLogin" style="background:var(--mint);display:flex;align-items:center;justify-content:center;gap:8px;width:100%">
+      <span>Conectar com Google</span>
+    </button>
+
+    <div id="pwBox">
+      <hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
+      <input type="password" id="lpw" autocomplete="current-password" aria-label="Senha" placeholder="Ou digite sua senha local">
+      <button class="b" style="width:100%;margin-top:8px">Entrar com senha</button>
+    </div>
+
+    <button type="button" id="skipLogin" class="del" style="font-size:.88rem;margin-top:4px">Continuar offline sem conectar</button>
+  </form>
+</div>
+
+<!-- MODAL REMARCAR -->
+<dialog id="dlg"><form id="fRe" style="min-width:270px"><h2 id="reT" style="font-size:1.15rem;margin-bottom:14px"></h2>
+  <div class="row"><div style="grid-column:1/3"><label for="reD">Nova data</label><input type="date" id="reD" required></div></div>
+  <div class="row"><div><label for="reS">Início</label><input type="time" id="reS" required></div><div><label for="reE">Fim</label><input type="time" id="reE" required></div></div>
+  <div style="display:flex;gap:8px"><button class="b" style="flex:1">Remarcar</button><button class="b" type="button" id="reX" style="flex:1;background:var(--bg)">Voltar</button></div></form></dialog>
+
+<!-- MODAL RECIBO -->
+<dialog id="dlgRec">
+  <h2 style="font-size:1.2rem">Recibo de Atendimento</h2>
+  <div id="recContent" class="rec-box"></div>
+  <div class="no-prt" style="display:flex;gap:8px;margin-top:12px">
+    <button class="b" id="btnPrintRec" style="flex:1;background:var(--mint)">Imprimir / Salvar PDF</button>
+    <button class="b" id="btnCopyRec" style="flex:1;background:var(--sky)">Copiar texto</button>
+    <button class="b" id="btnCloseRec" style="background:var(--bg)">Fechar</button>
+  </div>
+</dialog>
+
+<!-- MODAL EVOLUÇÃO CLÍNICA / PRONTUÁRIO -->
+<dialog id="dlgNotes">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <h2 id="notesTitle" style="font-size:1.2rem">Evolução Clínica</h2>
+    <button class="del" id="btnCloseNotes" aria-label="Fechar">✕</button>
+  </div>
+  <form id="fNote" style="margin-bottom:14px">
+    <label for="noteDate" class="note">Data da sessão / registro</label>
+    <input type="date" id="noteDate" style="margin-bottom:8px" required>
+    <textarea id="noteText" rows="4" placeholder="Registre a evolução clínica, queixas, intervenções ou observações da sessão..." required></textarea>
+    <button class="b" style="width:100%;margin-top:8px;background:var(--mint)">Salvar evolução</button>
+  </form>
+  <div id="notesList" style="max-height:280px;overflow-y:auto"></div>
+</dialog>
+
+<!-- MODAL RESUMO ANUAL (IR / CARNÊ-LEÃO) -->
+<dialog id="dlgAnnual">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <h2 id="annualTitle" style="font-size:1.2rem">Resumo Anual (IR / Carnê-Leão)</h2>
+    <button class="del" id="btnCloseAnnual" aria-label="Fechar">✕</button>
+  </div>
+  <div id="annualContent" style="max-height:420px;overflow-y:auto"></div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="b" id="btnCsvAnnual" style="flex:1;background:var(--mint)">Exportar CSV Anual</button>
+    <button class="b" id="btnCloseAnnual2" style="background:var(--bg)">Fechar</button>
+  </div>
+</dialog>
+
+<!-- MODAL BUSCA GLOBAL -->
+<dialog id="dlgSearch">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <h2 style="font-size:1.2rem">Busca rápida</h2>
+    <button class="del" id="btnCloseSearch" aria-label="Fechar">✕</button>
+  </div>
+  <input id="qSearch" placeholder="Digite o nome do paciente, compromisso ou lançamento..." autocomplete="off">
+  <div id="resSearch" class="search-res"></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
